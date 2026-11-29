@@ -1,0 +1,19 @@
+task.spawn(function()
+    while not (_G.PC or getgenv().PC) do task.wait(0.05) end
+    local PC = _G.PC or getgenv().PC
+    
+    -- Hide GUIs initially while the rest of the script loads
+    if PC.gui then PC.gui.Enabled = false end
+    if PC.espGui then PC.espGui.Enabled = false end
+    if PC.fpsGui then PC.fpsGui.Enabled = false end
+
+    -- Wait a brief moment for all the UI tabs and buttons to finish building
+    task.wait(1.5)
+
+    -- Force the UI to appear
+    if PC.gui then PC.gui.Enabled = true end
+    if PC.espGui then PC.espGui.Enabled = true end
+    if PC.fpsGui then PC.fpsGui.Enabled = true end
+    
+    PC.unlocked = true
+end)
